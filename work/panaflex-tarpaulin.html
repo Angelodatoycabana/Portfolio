@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panaflex / Tarpaulin Design — Angelo Cabana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/styles.css">
+<link rel="stylesheet" href="../css/work.css">
+<link rel="stylesheet" href="../css/lightbox.css">
+</head>
+<body>
+
+
+<nav id="nav" class="scrolled">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">Angelo Cabana</a>
+    <ul class="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../index.html#projects">Work</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="work-page">
+  <div class="wrap">
+    <a href="../index.html#projects" class="back-link">← Back to Work</a>
+
+    <p class="label">Work</p>
+    <h1 class="heading">Panaflex / Tarpaulin Design</h1>
+    <p class="work-intro">Large-format designs for panaflex banners, tarpaulins, signages, and outdoor advertising.</p>
+
+    <nav class="work-categories" aria-label="Work categories">
+      <a href="shirt-design.html">Shirt Design</a>
+      <a href="panaflex-tarpaulin.html" class="active">Panaflex / Tarpaulin Design</a>
+      <a href="photo-manipulation.html">Photo Manipulation</a>
+      <a href="poster-design.html">Poster Design</a>
+      <a href="logo-design.html">Logo Design</a>
+    </nav>
+
+    <div class="gallery" id="gallery"></div>
+
+    <p class="work-note">
+      <strong>How to add a photo:</strong> 
+      1) Save your image inside <code>images/panaflex-tarpaulin/</code>
+      2) Open this file and edit <code>WORK_ITEMS</code> at the bottom (add one object). 
+      3) Put the image filename in <code>src</code> (example: <code>my-project.jpg</code>).
+    </p>
+
+    <script>
+      const WORK_ITEMS = [
+        {
+          title: "Panaflex Signage",
+          description: "Short description of this piece.",
+          src: "3x7ft.  Fkidz Panaflex Signage copy.jpg"
+        }
+      ];
+
+      const galleryEl = document.getElementById('gallery');
+      const category = 'panaflex-tarpaulin';
+
+      WORK_ITEMS.forEach(item => {
+        const article = document.createElement('article');
+        article.className = 'gallery-item';
+
+        const img = document.createElement('img');
+        img.alt = item.title || 'Project photo';
+        img.loading = 'lazy';
+        img.src = `../images/${category}/${item.src}`;
+
+        const placeholder = document.createElement('div');
+        placeholder.className = 'gallery-placeholder';
+        placeholder.textContent = 'Image not found';
+
+        const caption = document.createElement('div');
+        caption.className = 'gallery-caption';
+
+        const h3 = document.createElement('h3');
+        h3.textContent = item.title || 'Project title';
+
+        const p = document.createElement('p');
+        p.textContent = item.description || 'Short description of this piece.';
+
+        caption.appendChild(h3);
+        caption.appendChild(p);
+
+        article.appendChild(placeholder);
+        article.appendChild(img);
+        article.appendChild(caption);
+
+        img.addEventListener('load', () => {
+          placeholder.style.display = 'none';
+        });
+
+        img.addEventListener('error', () => {
+          img.style.display = 'none';
+          placeholder.style.display = 'flex';
+        });
+
+        galleryEl.appendChild(article);
+      });
+    </script>
+
+    <script src="lightbox.js"></script>
+  </div>
+</main>
+
+<footer>
+
+  <div class="footer-inner">
+    <span>© 2026 Angelo Cabana</span>
+    <span>Open for freelance projects</span>
+  </div>
+</footer>
+
+</body>
+</html>
